@@ -1,0 +1,39 @@
+{
+	"name": "great-reads",
+	"private": true,
+	"version": "0.0.1",
+	"type": "module",
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-auto": "^7.0.0",
+		"@sveltejs/kit": "^2.49.1",
+		"@sveltejs/vite-plugin-svelte": "^6.2.1",
+		"@tailwindcss/vite": "^4.1.18",
+		"@types/better-sqlite3": "^7.6.13",
+		"dotenv": "^17.2.3",
+		"prisma": "^7.3.0",
+		"svelte": "^5.45.6",
+		"svelte-check": "^4.3.4",
+		"typescript": "^5.9.3",
+		"vite": "^7.2.6"
+	},
+	"dependencies": {
+		"@auth/prisma-adapter": "^2.11.1",
+		"@auth/sveltekit": "^1.11.1",
+		"@prisma/adapter-better-sqlite3": "^7.3.0",
+		"@prisma/client": "^7.3.0",
+		"@sveltejs/adapter-node": "^5.5.2",
+		"@vite-pwa/sveltekit": "^1.1.0",
+		"better-sqlite3": "^12.6.2",
+		"svelte-dnd-action": "^0.9.69",
+		"tailwindcss": "^4.1.18",
+		"workbox-precaching": "^7.4.0"
+	}
+}
