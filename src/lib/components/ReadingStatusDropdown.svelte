@@ -1,14 +1,11 @@
 <script lang="ts">
 	import type { ReadingStatus } from '$lib/server/prisma';
+	import type { BookResult } from '$lib/types/books';
 
-	interface BookData {
-		openLibraryId: string;
-		title: string;
-		authorName: string | null;
-		coverUrl: string | null;
-		firstPublishYear?: number | null;
-		pageCount?: number | null;
-	}
+	type BookData = Pick<
+		BookResult,
+		'source' | 'sourceId' | 'title' | 'authorName' | 'coverUrl' | 'firstPublishYear' | 'pageCount' | 'description'
+	>;
 
 	let { book, currentStatus, onStatusChange }: {
 		book: BookData;
@@ -39,17 +36,19 @@
 		error = null;
 
 		try {
-			const response = await fetch('/api/user-books/by-openlibrary-id', {
+			const response = await fetch('/api/user-books/by-source', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({
-					openLibraryId: book.openLibraryId,
+					source: book.source,
+					sourceId: book.sourceId,
 					status,
 					title: book.title,
 					authorName: book.authorName,
 					coverUrl: book.coverUrl,
 					firstPublishYear: book.firstPublishYear,
-					pageCount: book.pageCount
+					pageCount: book.pageCount,
+					description: book.description
 				})
 			});
 

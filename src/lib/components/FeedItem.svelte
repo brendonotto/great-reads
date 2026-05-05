@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { getBookHref } from '$lib/utils/book-links';
+
 	type FeedItemData = {
 		id: string;
 		user: {
@@ -10,7 +12,8 @@
 			id: string;
 			title: string;
 			coverUrl: string | null;
-			openLibraryId: string;
+			source: 'GOOGLE_BOOKS' | 'OPEN_LIBRARY';
+			sourceId: string;
 		};
 		status: 'TO_READ' | 'READING' | 'COMPLETED';
 		rating: number | null;
@@ -56,7 +59,7 @@
 </script>
 
 <div class="flex gap-3 rounded-lg border border-gray-200 bg-white p-3 shadow-sm sm:gap-4 sm:p-4">
-	<a href={`/books/${encodeURIComponent(item.book.openLibraryId)}`} class="shrink-0 touch-manipulation">
+	<a href={getBookHref({ source: item.book.source, sourceId: item.book.sourceId })} class="shrink-0 touch-manipulation">
 		{#if item.book.coverUrl}
 			<img
 				src={item.book.coverUrl}
@@ -97,7 +100,7 @@
 					<span class="font-medium">{item.user.name || 'Anonymous'}</span>
 					<span class="text-gray-600"> {getActionText(item.status, item.rating)} </span>
 					<a
-						href={`/books/${encodeURIComponent(item.book.openLibraryId)}`}
+						href={getBookHref({ source: item.book.source, sourceId: item.book.sourceId })}
 						class="font-medium text-blue-600 hover:underline"
 					>
 						{item.book.title}

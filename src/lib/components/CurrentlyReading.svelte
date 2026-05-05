@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ProgressBar from './ProgressBar.svelte';
+import { getBookHref } from '$lib/utils/book-links';
 
 	type ReadingBook = {
 		id: string;
@@ -7,7 +8,8 @@
 		progressPercent: number | null;
 		book: {
 			id: string;
-			openLibraryId: string;
+			source: 'GOOGLE_BOOKS' | 'OPEN_LIBRARY';
+			sourceId: string;
 			title: string;
 			authorName: string | null;
 			coverUrl: string | null;
@@ -22,7 +24,7 @@
 	<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 		{#each books as userBook}
 			<a
-				href={`/books/${encodeURIComponent(userBook.book.openLibraryId)}`}
+				href={getBookHref({ source: userBook.book.source, sourceId: userBook.book.sourceId })}
 				class="card-elegant flex gap-4 p-4 transition-shadow hover:shadow-md"
 			>
 				<div class="h-24 w-16 flex-shrink-0 overflow-hidden rounded bg-[var(--color-paper)]">

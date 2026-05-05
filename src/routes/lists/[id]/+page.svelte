@@ -125,12 +125,14 @@
 					</div>
 					<BookCard
 						book={{
-							openLibraryId: listBook.book.openLibraryId,
+							source: listBook.book.source,
+							sourceId: listBook.book.sourceId,
 							title: listBook.book.title,
 							authorName: listBook.book.authorName,
 							coverUrl: listBook.book.coverUrl,
 							firstPublishYear: listBook.book.firstPublishYear,
-							pageCount: listBook.book.pageCount
+							pageCount: listBook.book.pageCount,
+							description: listBook.book.description
 						}}
 						showStatusDropdown={true}
 					/>

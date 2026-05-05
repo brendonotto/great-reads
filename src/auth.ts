@@ -19,6 +19,10 @@ export const { handle, signIn, signOut } = SvelteKitAuth({
 	},
 	events: {
 		createUser: async ({ user }) => {
+			if (!user.id) {
+				return;
+			}
+
 			await prisma.list.create({
 				data: {
 					name: 'To Read',

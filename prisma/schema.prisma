@@ -64,7 +64,8 @@ model User {
 
 model Book {
   id              String   @id @default(cuid())
-  openLibraryId   String   @unique // e.g., "/works/OL45804W"
+  source          BookSource
+  sourceId        String
   title           String
   authorName      String?
   coverUrl        String?
@@ -76,6 +77,8 @@ model Book {
 
   listBooks ListBook[]
   userBooks UserBook[]
+
+  @@unique([source, sourceId])
 }
 
 model List {
@@ -148,4 +151,9 @@ enum ReadingStatus {
   TO_READ
   READING
   COMPLETED
+}
+
+enum BookSource {
+  GOOGLE_BOOKS
+  OPEN_LIBRARY
 }

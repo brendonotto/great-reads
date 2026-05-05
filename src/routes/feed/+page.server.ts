@@ -36,7 +36,8 @@ export const load: PageServerLoad = async (event) => {
 					id: true,
 					title: true,
 					coverUrl: true,
-					openLibraryId: true
+					source: true,
+					sourceId: true
 				}
 			}
 		}

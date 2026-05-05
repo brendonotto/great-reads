@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { searchBooks } from '$lib/server/openlibrary';
+import { searchBooks } from '$lib/server/books';
 
 export const GET: RequestHandler = async ({ url }) => {
 	const query = url.searchParams.get('q');

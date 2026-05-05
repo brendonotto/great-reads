@@ -1,10 +1,16 @@
 <script lang="ts">
-	import type { BookSearchResult } from '$lib/server/openlibrary';
+	import type { BookResult } from '$lib/types/books';
+	import { getBookHref } from '$lib/utils/book-links';
 	import type { ReadingStatus } from '$lib/server/prisma';
 	import ReadingStatusDropdown from './ReadingStatusDropdown.svelte';
 
+	type BookCardBook = Pick<
+		BookResult,
+		'source' | 'sourceId' | 'title' | 'authorName' | 'coverUrl' | 'firstPublishYear' | 'pageCount' | 'description'
+	>;
+
 	let { book, rating, showRemove, onRemove, showStatusDropdown = false, currentStatus }: {
-		book: BookSearchResult | { openLibraryId: string; title: string; authorName: string | null; coverUrl: string | null; firstPublishYear?: number | null; pageCount?: number | null };
+		book: BookCardBook;
 		rating?: number;
 		showRemove?: boolean;
 		onRemove?: () => void;
@@ -12,7 +18,7 @@
 		currentStatus?: ReadingStatus | null;
 	} = $props();
 
-	const bookUrl = `/books/${encodeURIComponent(book.openLibraryId)}`;
+	const bookUrl = $derived(getBookHref({ source: book.source, sourceId: book.sourceId }));
 </script>
 
 <div class="group relative">

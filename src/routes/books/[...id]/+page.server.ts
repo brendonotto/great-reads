@@ -1,37 +1,53 @@
 import type { PageServerLoad } from './$types';
 import { prisma } from '$lib/server/db';
-import { getBookByWorkId } from '$lib/server/openlibrary';
+import { getBookBySource } from '$lib/server/books';
+import { parseBookRouteId } from '$lib/utils/book-links';
 import { error } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
-	// Normalize the ID to always be /works/OLXXXXX format
-	const rawId = params.id;
-	const openLibraryId = '/' + rawId.replace(/^\/+/, '');
+	const routeBookRef = parseBookRouteId(params.id);
+	if (!routeBookRef) {
+		throw error(404, 'Book not found');
+	}
+
 	const session = await locals.auth();
 
 	let book = await prisma.book.findUnique({
-		where: { openLibraryId }
+		where: {
+			source_sourceId: {
+				source: routeBookRef.source,
+				sourceId: routeBookRef.sourceId
+			}
+		}
 	});
 
 	if (!book) {
-		const bookData = await getBookByWorkId(openLibraryId);
+		const bookData = await getBookBySource(routeBookRef.source, routeBookRef.sourceId);
 
 		if (!bookData) {
 			throw error(404, 'Book not found');
 		}
 
 		book = await prisma.book.upsert({
-			where: { openLibraryId },
+			where: {
+				source_sourceId: {
+					source: bookData.source,
+					sourceId: bookData.sourceId
+				}
+			},
 			update: {
 				title: bookData.title,
 				authorName: bookData.authorName,
+				source: bookData.source,
+				sourceId: bookData.sourceId,
 				coverUrl: bookData.coverUrl,
 				firstPublishYear: bookData.firstPublishYear,
 				pageCount: bookData.pageCount,
 				description: bookData.description
 			},
 			create: {
-				openLibraryId,
+				source: bookData.source,
+				sourceId: bookData.sourceId,
 				title: bookData.title,
 				authorName: bookData.authorName,
 				coverUrl: bookData.coverUrl,

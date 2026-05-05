@@ -1,6 +1,7 @@
 <script lang="ts">
 	// TODO: Consider adding pull-to-refresh for mobile using a library like svelte-pull-to-refresh
 	import StatusBadge from '$lib/components/StatusBadge.svelte';
+	import { getBookHref } from '$lib/utils/book-links';
 	import type { ReadingStatus } from '$lib/server/prisma';
 	import { invalidateAll } from '$app/navigation';
 
@@ -72,7 +73,7 @@
 		<div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
 			{#each filteredBooks as userBook (userBook.id)}
 				<a
-					href={`/books/${encodeURIComponent(userBook.book.openLibraryId)}`}
+					href={getBookHref({ source: userBook.book.source, sourceId: userBook.book.sourceId })}
 					class="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md touch-manipulation"
 				>
 					<div class="aspect-[2/3] w-full bg-gray-100">

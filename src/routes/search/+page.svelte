@@ -1,11 +1,11 @@
 <script lang="ts">
 	import SearchInput from '$lib/components/SearchInput.svelte';
 	import BookCard from '$lib/components/BookCard.svelte';
-	import type { BookSearchResult } from '$lib/server/openlibrary';
+	import type { BookResult } from '$lib/types/books';
 
 	let { data } = $props();
 
-	let results = $state<BookSearchResult[]>([]);
+	let results = $state<BookResult[]>([]);
 	let loading = $state(false);
 	let error = $state<string | null>(null);
 	let hasSearched = $state(false);
@@ -51,7 +51,7 @@
 			Discover Books
 		</h1>
 		<p class="mt-3 text-[var(--color-ink-light)]">
-			Search millions of titles from Open Library
+			Search millions of titles powered by Google Books
 		</p>
 	</div>
 
@@ -87,7 +87,7 @@
 				Found {results.length} {results.length === 1 ? 'book' : 'books'}
 			</p>
 			<div class="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-				{#each results as book, i (book.openLibraryId)}
+				{#each results as book, i (`${book.source}:${book.sourceId}`)}
 					<div class="animate-fade-in-up" style="animation-delay: {Math.min(i * 50, 300)}ms">
 						<BookCard {book} showStatusDropdown={isAuthenticated} />
 					</div>

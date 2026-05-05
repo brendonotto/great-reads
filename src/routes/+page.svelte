@@ -93,7 +93,7 @@
 					</div>
 					<h3 class="font-display text-xl font-semibold text-[var(--color-ink)]">Discover</h3>
 					<p class="mt-3 text-[var(--color-ink-light)] leading-relaxed">
-						Search millions of titles from Open Library's vast collection
+						Search millions of titles from Google Books
 					</p>
 				</div>
 
